@@ -1,0 +1,16 @@
+{
+  "name": "study-hub-video-master",
+  "displayName": "Study Hub Video Master",
+  "version": "1.0.0",
+  "description": "Lightweight master orchestrator and script scanner for installed video workflows (Edit Labs AI, HyperFrames, Explainer Video, Video Use, Remotion, DaVinci Resolve Free MCP) with cubic-bezier(0.82, 0, 0.3, 1) whip easing, Devanagari Chromium rendering, low-RAM worker caps, and Google Colab GPU offload.",
+  "logo": "assets/logo.svg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gautamsamdhiya2000-dotcom/study-hub-video-master"
+  },
+  "suggestedPrompts": [
+    "Scan this new video script and build the video with the matching engine",
+    "Apply cubic-bezier(0.82, 0, 0.3, 1) whip easing to a new chapter or reel",
+    "Offload 3D Blender or MusicGen generation to Google Colab via colab-mcp"
+  ]
+}

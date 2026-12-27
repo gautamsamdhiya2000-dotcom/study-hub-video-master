@@ -1,0 +1,60 @@
+# Study Hub Video Master (`study-hub-video-master`)
+
+Lightweight **Master Script Scanner & Production Orchestrator** plugin designed to coordinate all video workflows from one clean router without bloating RAM, CPU, or disk storage.
+
+## Why This Exists
+Instead of duplicating gigabytes of media engines or installing heavy local GPU toolchains:
+1. **Scan Any Script Once** (`scan_script.py`): pass a Hindi/English script, `.pdf`, `.mp3`/`.wav`, or raw topic and immediately get the matched engine stack, aspect ratio (`16:9` or `9:16`), Devanagari/Chromium shaping check, GPU offload recommendation, and safe worker count.
+2. **Route to the Right Installed Engine** without double-loading unused skills (`edit-labs-ai`, `hyperframes`, `explainer-video`, `video-use`, `remotion-*`, Three.js 3D GeoJSON maps, Deterministic HTML/JS chapter templates, DaVinci Resolve Free MCP).
+3. **Built-in Signature Whip Curve (`cubic-bezier(0.82, 0, 0.3, 1)` @ `1.0s`)**: shipped in both [bezier_whip.js](skills/video-master/scripts/bezier_whip.js) and [bezier_whip.py](skills/video-master/scripts/bezier_whip.py).
+4. **Stay Light on 4-Core / 16 GB Machines**:
+   - Caps Chromium JPEG-pipe render workers (`<= 4`) and cleans `work/segs/run_*` after verified muxing.
+   - Routes heavy 3D Blender (`--background`) renders and MusicGen / PyTorch workloads to **Google Colab via `colab-mcp`**.
+
+## Structure
+
+```text
+study-hub-video-master/
+├── plugin.json
+├── assets/logo.svg
+├── rules/AGENTS.md
+└── skills/
+    ├── video-master/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── routing-matrix.md
+    │   │   ├── hindi-devanagari.md
+    │   │   └── colab-offload.md
+    │   └── scripts/
+    │       ├── scan_script.py
+    │       ├── bezier_whip.py
+    │       └── bezier_whip.js
+    └── resolve-free-mcp/
+        └── SKILL.md
+```
+
+## Quick Install (Antigravity Global Plugin)
+
+Clone once and symlink/junction into `~/.gemini/config/plugins/` (so updates via `git pull` stay synced with zero duplicate disk copy):
+
+```powershell
+git clone https://github.com/gautamsamdhiya2000-dotcom/study-hub-video-master.git "$env:USERPROFILE\Developer\study-hub-video-master"
+cmd /c mklink /J "$env:USERPROFILE\.gemini\config\plugins\study-hub-video-master" "$env:USERPROFILE\Developer\study-hub-video-master"
+```
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/gautamsamdhiya2000-dotcom/study-hub-video-master.git ~/Developer/study-hub-video-master
+ln -s ~/Developer/study-hub-video-master ~/.gemini/config/plugins/study-hub-video-master
+```
+
+## Test the Script Scanner & Whip Curve
+
+```bash
+python skills/video-master/scripts/scan_script.py --text "नया अध्याय: मौर्य साम्राज्य + 5 PYQ क्विज़ + JPSC Map"
+python skills/video-master/scripts/bezier_whip.py
+```
+
+## License
+MIT

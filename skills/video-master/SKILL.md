@@ -1,0 +1,50 @@
+---
+name: video-master
+description: Master script scanner and lightweight orchestrator for all local video workflows (Edit Labs AI, HyperFrames, Explainer Video, Video Use, Remotion, Deterministic Chromium Hindi Chapters, Three.js 3D GeoJSON Maps, DaVinci Resolve Free MCP) with cubic-bezier(0.82, 0, 0.3, 1) whip easing and Google Colab GPU offload. Activate whenever the user supplies a new video script, PDF, audio VO, raw footage, or asks to edit or create any video/reel so the right engine runs with low local CPU/RAM load.
+---
+
+# Video Master — Script Scanner & Production Router
+
+This skill is the single entry point whenever you receive a **new script, PDF, audio track, topic, or video file**. Instead of loading dozens of large engines blindly or installing heavy GPU software locally, scan the input once, route to the lightest exact workflow, apply the `cubic-bezier(0.82, 0, 0.3, 1)` motion curve, offload GPU jobs to Google Colab if needed, and clean temporary render segments automatically.
+
+## 1. Always Start by Scanning the Script / Media
+
+Run `scan_script.py` first (`<PLUGIN_ROOT>` is the installed `study-hub-video-master` directory):
+
+```bash
+python "<PLUGIN_ROOT>/skills/video-master/scripts/scan_script.py" --input "<script_or_media_path>"
+# or inline prompt text:
+python "<PLUGIN_ROOT>/skills/video-master/scripts/scan_script.py" --text "<topic_or_script>"
+```
+
+The scanner returns JSON containing:
+- `archetype` (`hindi_chapter_long`, `map_3d_reel`, `podcast_viral_cut`, `archive_collage_reel`, `editorial_vox_reel`, `talking_head_edit`, `illustrated_story_reel`, `explainer_general`)
+- `language` (`hi_devanagari`, `hinglish_mixed`, `en_or_hinglish`, plus `requires_chromium_shaping`)
+- `recommended_skills` (ordered stack of already-installed engines)
+- `motion_preset` (`cubic-bezier(0.82, 0, 0.3, 1)`, `1.0s` hero duration)
+- `colab_offload` (`blender_3d`, `musicgen_bgm`)
+- `resource_guardrails` (`render_workers` capped safely to avoid RAM exhaustion)
+
+## 2. Route to the Matching Installed Engine
+
+Load **only** the matching reference/skill instead of activating everything:
+- Full lookup across installed local engines -> read `references/routing-matrix.md`.
+- Hindi / Devanagari typography or Three.js 3D GeoJSON maps -> read `references/hindi-devanagari.md`.
+- Heavy 3D Blender renders or MusicGen BGM -> read `references/colab-offload.md` (routes via `colab-mcp`).
+- Color grading (ASC CDL), markers, or timelines in DaVinci Resolve Free 21.2+ -> activate `resolve-free-mcp`.
+
+## 3. Standard Motion Curve (`cubic-bezier(0.82, 0, 0.3, 1)`)
+
+Use `scripts/bezier_whip.js` (for HTML/Canvas/Three.js timelines) or `scripts/bezier_whip.py` (for Python/PIL/FFmpeg keyframe pipelines).
+
+- **Behavior:** slow anticipation (`t=0.3 -> 0.068`, `t=0.5 -> 0.338`) -> explosive whip (`t=0.6 -> 0.708`) -> long silky settle (`t=0.8 -> 0.962 -> 1.0`).
+- **Hero reveals & wipes:** `duration = 1.0s` (`revealDuration()` handles both hero >= 0.55s and tight micro-staggers >= 0.55s).
+- **Opacity lead:** fade in over `fd <= 0.42s` before the midpoint whip so objects are visible during acceleration.
+- **Crisp text rule:** drop `will-change` and `transform` when `p >= 1` (`rev()` settle).
+
+## 4. Audio-First Sync & Low-Load Rendering
+
+1. **Transcribe before cutting/timing:** use existing local `faster-whisper` (`1.2.1`), `whisper-cli.exe` (`whisper-cpp`), or `edit-labs-ai`'s cached `large-v3-turbo` model. Do not re-download models if already cached.
+2. **Low-RAM Chromium rendering:** stream JPEG (`q95`) frames over stdin pipe into FFmpeg (`libx264`, `yuv420p`, `bt709`, `+faststart`, `AAC 48 kHz stereo`) with `<= 4` workers and `<= 2` threads/worker.
+3. **Never touch finished originals:** output new edits cleanly (e.g., `_BEZIER_FINAL.mp4`) and back up edited JS timelines (`.bak`).
+4. **QA + Auto-Clean:** inspect `ffprobe` + contact-sheet JPG visually, then remove intermediate `work/segs/run_*` directories once muxed output is verified.
