@@ -20,7 +20,7 @@ MEDIA_EXTS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".mp4", ".mov", ".mkv", ".
 ARCHETYPE_RULES = [
     ("podcast_viral_cut", ("podcast", "interview", "samvad", "clip", "hooks", "reel from long")),
     ("map_3d_reel", ("map", "naksha", "district", "jila", "state", "border", "geojson", "three.js", "3d map", "jharkhand", "bihar", "india map")),
-    ("hindi_chapter_long", ("chapter", "adhyaya", "quiz", "pyq", "jpsc", "upsc", "ssc", "mcq", "history", "sabhyata", "exam", "revision", "outro")),
+    ("hindi_chapter_3d_diorama", ("chapter", "adhyaya", "quiz", "pyq", "jpsc", "upsc", "ssc", "mcq", "history", "sabhyata", "exam", "revision", "outro", "diorama", "3d animation", "documentary")),
     ("archive_collage_reel", ("archive", "arquivo", "collage", "colagem", "newspaper", "document", "manuscript", "historical", "crt")),
     ("editorial_vox_reel", ("vox", "explainer", "explicador", "infographic", "chart", "timeline", "short")),
     ("talking_head_edit", ("talking head", "vlog", "cut silences", "retakes", "raw footage", "b-roll")),
@@ -155,7 +155,11 @@ def route_plan(archetype: str, lang_info: dict[str, Any], words: int, media_meta
     routes: dict[str, list[str]] = {
         "podcast_viral_cut": ["edit-labs-ai:corte-viral", "video-use"],
         "map_3d_reel": ["video-master (Three.js GeoJSON template)", "edit-labs-ai:motion-vox"],
-        "hindi_chapter_long": ["video-master (Deterministic HTML/JS Playwright Engine)", "resolve-free-mcp"],
+        "hindi_chapter_3d_diorama": [
+            "video-master:diorama-3d (Three.js Spotlight Diorama + Holo Actors + NASA Bright Map)",
+            "video-master (Archival Highlight Sweeps + Stamp Slams)",
+            "resolve-free-mcp",
+        ],
         "archive_collage_reel": ["edit-labs-ai:motion-arquivo", "edit-labs-ai:colagem-historia"],
         "editorial_vox_reel": ["edit-labs-ai:motion-vox", "edit-labs-ai:explicador-vox", "hyperframes"],
         "talking_head_edit": ["video-use", "video-editing"],
@@ -164,7 +168,10 @@ def route_plan(archetype: str, lang_info: dict[str, Any], words: int, media_meta
     }
 
     if lang_info["requires_chromium_shaping"] and archetype == "explainer_general":
-        recommended = ["video-master (Deterministic Chromium Devanagari)", "hyperframes", "explainer-video"]
+        recommended = [
+            "video-master:diorama-3d (Three.js Studio Diorama + Chromium Devanagari)",
+            "explainer-video",
+        ]
     else:
         recommended = routes.get(archetype, ["hyperframes"])
 
@@ -184,6 +191,8 @@ def route_plan(archetype: str, lang_info: dict[str, Any], words: int, media_meta
         "language": lang_info,
         "recommended_skills": recommended,
         "motion_preset": {
+            "style": "cinematic_3d_diorama",
+            "visual_grammar": "studio_spotlight_diorama + holo_cyan_gold_3d_actors + bright_nasa_map + archival_sweeps",
             "easing": "cubic-bezier(0.82, 0, 0.3, 1)",
             "hero_duration_sec": 1.0,
             "stagger_min_sec": 0.55,

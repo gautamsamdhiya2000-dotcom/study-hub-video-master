@@ -6,7 +6,7 @@ Lightweight **Master Script Scanner & Production Orchestrator** plugin designed 
 Instead of duplicating gigabytes of media engines or installing heavy local GPU toolchains:
 1. **Scan Any Script Once** (`scan_script.py`): pass a Hindi/English script, `.pdf`, `.mp3`/`.wav`, or raw topic and immediately get the matched engine stack, aspect ratio (`16:9` or `9:16`), Devanagari/Chromium shaping check, GPU offload recommendation, and safe worker count.
 2. **Route to the Right Installed Engine** without double-loading unused skills (`edit-labs-ai`, `hyperframes`, `explainer-video`, `video-use`, `remotion-*`, Three.js 3D GeoJSON maps, Deterministic HTML/JS chapter templates, DaVinci Resolve Free MCP).
-3. **Built-in Signature Whip Curve (`cubic-bezier(0.82, 0, 0.3, 1)` @ `1.0s`)**: shipped in both [bezier_whip.js](skills/video-master/scripts/bezier_whip.js) and [bezier_whip.py](skills/video-master/scripts/bezier_whip.py).
+3. **Built-in Cinematic 3D Diorama Toolkit (`diorama-3d.md` + `diorama_engine.js`) + Signature Whip Curve (`cubic-bezier(0.82, 0, 0.3, 1)` @ `1.0s`)**: shipped in [diorama_engine.js](skills/video-master/scripts/diorama_engine.js), [bezier_whip.js](skills/video-master/scripts/bezier_whip.js), and [bezier_whip.py](skills/video-master/scripts/bezier_whip.py) for spotlight-lit Three.js 3D architectural dioramas, glowing holographic 3D characters, bright topographic maps, and archival paper sweeps.
 4. **Stay Light on 4-Core / 16 GB Machines**:
    - Caps Chromium JPEG-pipe render workers (`<= 4`) and cleans `work/segs/run_*` after verified muxing.
    - Routes heavy 3D Blender (`--background`) renders and MusicGen / PyTorch workloads to **Google Colab via `colab-mcp`**.

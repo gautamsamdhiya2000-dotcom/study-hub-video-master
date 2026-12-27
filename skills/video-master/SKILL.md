@@ -28,6 +28,7 @@ The scanner returns JSON containing:
 ## 2. Route to the Matching Installed Engine
 
 Load **only** the matching reference/skill instead of activating everything:
+- **Cinematic 3D Documentary / Story / Chapter Videos (DEFAULT for any history, GK, documentary, or "3D animation" script):** read `references/diorama-3d.md` and use `scripts/diorama_engine.js` (continuous Three.js studio-lit 3D dioramas + holographic cyan/gold 3D characters + 3D arrow pins + bright NASA topographic maps + archival paper highlighter sweeps — NEVER boring static bullet-card slides!).
 - Full lookup across installed local engines -> read `references/routing-matrix.md`.
 - Hindi / Devanagari typography or Three.js 3D GeoJSON maps -> read `references/hindi-devanagari.md`.
 - Heavy 3D Blender renders or MusicGen BGM -> read `references/colab-offload.md` (routes via `colab-mcp`).

@@ -4,7 +4,7 @@ Activate **only** the engine matching `scan_script.py`'s output so context and R
 
 | Archetype / Job | Aspect | Primary Installed Skill / Engine | Render / Tool Path | Notes |
 | --- | --- | --- | --- | --- |
-| Long Hindi / Bilingual Educational Chapter (Intro -> Map -> Sites -> Quiz Timer -> Outro) | `16:9` | Custom Deterministic HTML/JS Stage (`window.render(t)`) + `bezier_whip.js` | Multi-worker Playwright JPEG pipe -> FFmpeg `libx264` + Resolve CDL | Use headless Chromium for Devanagari shaping (`Nirmala UI` / `Mukta`). Cap at `4` workers. |
+| Long Hindi / Bilingual Educational Chapter, History or Cinematic 3D Documentary (`yXEQo3Zse1w` style) | `16:9` | `video-master:diorama-3d` (`diorama_engine.js` Three.js Studio Diorama + Holo 3D Actors + Bright NASA Map + Archival Sweeps) | Multi-worker Playwright WebGL+HTML JPEG pipe -> FFmpeg `libx264` + Resolve CDL | **Never render static bullet-card slides** — physically build miniature 3D cities, water, terrain, & animated holo figures lit by spotlights. |
 | 3D Map GK / Current Affairs Reel (district extrusions, pins, HUD) | `9:16` | Three.js WebGL + GeoJSON + `bezier_whip.js` | Fetch GeoJSON (`curl -4` on IPv4), call `camera.updateMatrixWorld()` before pin projection | Follow Nitish/editorial zoom-in style over dark glowing borders. |
 | Long Video -> Viral Shorts / Podcast Cuts | `9:16` | `edit-labs-ai:corte-viral` | Runs on `venv-corte` (`faster-whisper` + YuNet face framing) | Always confirm speaker cuts and transcript timings first. |
 | Vox-Style Motion Graphics Explainer | `9:16` | `edit-labs-ai:motion-vox` or `explicador-vox` | Uses `venv-motion` + cached `large-v3-turbo` | Pair with `bezier_whip` transitions. |
