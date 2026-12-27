@@ -24,7 +24,7 @@ python "<PLUGIN_ROOT>/skills/video-master/scripts/colab_3d_packager.py" \
   --out-dir "<PROJECT_ROOT>/output/colab_package"
 ```
 
-That creates `<prefix>_colab_bundle.tar.gz` (all HTML/CSS/JS, Devanagari `.ttf` fonts, NASA relief maps, museum photos, audio) + `<prefix>_Colab_3D_Render.ipynb` configured for Colab Linux Chrome (`--no-sandbox --disable-dev-shm-usage`), auto-probing NVIDIA `gl-egl` hardware WebGL -> SwiftShader fallback + `h264_nvenc` / `libx264`.
+That creates `<prefix>_colab_bundle.tar.gz` (all HTML/CSS/JS, Devanagari `.ttf` fonts, NASA relief maps, museum photos, audio) + `<prefix>_Colab_3D_Render.ipynb` configured for Colab Linux Chrome (`--no-sandbox --disable-dev-shm-usage`), automatically registering `/etc/glvnd/egl_vendor.d/10_nvidia.json` (`/usr/lib64-nvidia/libEGL_nvidia.so.0`) + full Playwright `chrome` binary (`--use-gl=angle --use-angle=gl-egl`) so Three.js runs on **real NVIDIA Tesla T4 WebGL hardware GPU (~11+ combined fps) + `h264_nvenc`** instead of falling back to slow CPU SwiftShader! Also always kill processes via explicit `/proc` PID checks (`os.kill(pid, SIGKILL)`) rather than `pkill -f` (which can kill its own `bash -lc` wrapper).
 
 ## 3. Offload #2 — Blender 3D Asset & Turntable Renders (for Custom 3D Models / `colagem-camadas`)
 
