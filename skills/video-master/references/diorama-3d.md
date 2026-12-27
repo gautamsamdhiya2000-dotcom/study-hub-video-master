@@ -19,3 +19,8 @@ Derived by visually inspecting reference 3D explainers (`Professor Of How` style
    - Rising floods = actual translucent 3D animated water plane submerging brick walls.
    - Drainage = literal 3D street cross-section with stone slabs lifting to reveal flowing blue water particles.
    - Pacing: camera framing or focal 3D scene event changes every **4–6 seconds**.
+
+## 2. Google Colab Rendering Rule (Mandatory for Full 3D Production)
+
+- **Design + quick visual preview locally (`<= 20` stills via `--preview`)**, then **ALWAYS execute the full multi-thousand-frame 3D animation render on Google Colab** (`colab-mcp` GPU runtime, or packaged into a 1-click GPU `.ipynb` + `.tar.gz` via `scripts/colab_3d_packager.py`).
+- Bring back only the finished `.mp4` (or RGBA Blender layers) for lightweight **DaVinci Resolve (`resolve-free-mcp`)** CDL grading and export.

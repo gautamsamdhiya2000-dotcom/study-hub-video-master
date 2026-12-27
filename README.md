@@ -8,8 +8,8 @@ Instead of duplicating gigabytes of media engines or installing heavy local GPU 
 2. **Route to the Right Installed Engine** without double-loading unused skills (`edit-labs-ai`, `hyperframes`, `explainer-video`, `video-use`, `remotion-*`, Three.js 3D GeoJSON maps, Deterministic HTML/JS chapter templates, DaVinci Resolve Free MCP).
 3. **Built-in Cinematic 3D Diorama Toolkit (`diorama-3d.md` + `diorama_engine.js`) + Signature Whip Curve (`cubic-bezier(0.82, 0, 0.3, 1)` @ `1.0s`)**: shipped in [diorama_engine.js](skills/video-master/scripts/diorama_engine.js), [bezier_whip.js](skills/video-master/scripts/bezier_whip.js), and [bezier_whip.py](skills/video-master/scripts/bezier_whip.py) for spotlight-lit Three.js 3D architectural dioramas, glowing holographic 3D characters, bright topographic maps, and archival paper sweeps.
 4. **Stay Light on 4-Core / 16 GB Machines**:
-   - Caps Chromium JPEG-pipe render workers (`<= 4`) and cleans `work/segs/run_*` after verified muxing.
-   - Routes heavy 3D Blender (`--background`) renders and MusicGen / PyTorch workloads to **Google Colab via `colab-mcp`**.
+   - Keeps local checks lightweight (`<= 20` quick `--preview` stills or `<= 4` workers for non-3D edits) and cleans `work/segs/run_*` after verified muxing.
+   - Routes **ALL heavy 3D animation renders** (`Three.js Dioramas`, `3D Maps`, `Blender --background` Cycles/EEVEE) and MusicGen / PyTorch workloads to **Google Colab via `colab-mcp`** (or generated 1-click GPU `.ipynb` + `.tar.gz` bundles via [colab_3d_packager.py](skills/video-master/scripts/colab_3d_packager.py)).
 
 ## Structure
 
@@ -27,6 +27,8 @@ study-hub-video-master/
     │   │   └── colab-offload.md
     │   └── scripts/
     │       ├── scan_script.py
+    │       ├── diorama_engine.js
+    │       ├── colab_3d_packager.py
     │       ├── bezier_whip.py
     │       └── bezier_whip.js
     └── resolve-free-mcp/

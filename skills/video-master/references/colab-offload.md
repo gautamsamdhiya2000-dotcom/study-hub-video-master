@@ -1,15 +1,32 @@
-# Google Colab GPU Offload (`colab-mcp`)
+# Google Colab GPU Offload (`colab-mcp` & 3D Render Bundles)
 
-To keep local RAM (~16 GB), CPU (4 cores), and C: drive storage light, offload heavy GPU tasks to Google Colab via `colab-mcp`.
+Whenever **any 3D animation** (`Three.js Diorama`, `3D Maps`, `Blender --background`), `MusicGen`, or PyTorch workload is needed, ALWAYS offload rendering to **Google Colab GPU (T4 / L4)** instead of straining local CPU/RAM (~16 GB / 4 cores).
 
-## 1. Connect Colab Session
+## 1. Connect Colab Session (`colab-mcp`)
 
-1. Ask the user to have Google Colab open/signed in if needed, then invoke MCP tool:
+1. Have Google Colab open & signed in on Chrome/Edge with the Colab MCP extension active, then invoke MCP tool:
    - Server: `colab-mcp`
    - Tool: `open_colab_browser_connection` (`{}`)
-2. Verify connection succeeds (`true`) before generating or running notebook cells. Select GPU runtime (**T4 / L4**) in Colab when running 3D Cycles/EEVEE or MusicGen.
+2. Note: ensure `"timeoutSeconds": 120` in `mcp_config.json` if Chrome/Edge pairing takes >30s, or switch directly to **Offload #3** below so progress never blocks.
 
-## 2. Offload #1 — Blender 3D Asset & Turntable Renders (for `colagem-camadas`)
+## 2. Offload #1 — Three.js / Playwright 3D Diorama Full Film Render (Default for Any 3D Script!)
+
+Keep fast **single-worker `--preview` still QA (`<= 20` frames)** local for quick layout verification, then package the full multi-thousand-frame 3D render onto **Google Colab GPU** with one command:
+
+```bash
+python "<PLUGIN_ROOT>/skills/video-master/scripts/colab_3d_packager.py" \
+  --root "<PROJECT_ROOT>" \
+  --entry "work/sindhu_3d_film/index.html" \
+  --audio "<MASTER_AUDIO_MP3>" \
+  --duration 352.46 \
+  --prefix "sindhu_3d" \
+  --output-name "PROJECT_3D_FINAL.mp4" \
+  --out-dir "<PROJECT_ROOT>/output/colab_package"
+```
+
+That creates `<prefix>_colab_bundle.tar.gz` (all HTML/CSS/JS, Devanagari `.ttf` fonts, NASA relief maps, museum photos, audio) + `<prefix>_Colab_3D_Render.ipynb` configured for Colab Linux Chrome (`--no-sandbox --disable-dev-shm-usage`), auto-probing NVIDIA `gl-egl` hardware WebGL -> SwiftShader fallback + `h264_nvenc` / `libx264`.
+
+## 3. Offload #2 — Blender 3D Asset & Turntable Renders (for Custom 3D Models / `colagem-camadas`)
 
 Instead of installing Blender locally:
 1. Upload the `.blend` asset, `config.json`, and `blender_giro.py` to Colab `/content/`.
@@ -18,9 +35,9 @@ Instead of installing Blender locally:
    apt-get update -qq && apt-get install -y -qq blender
    blender --background --factory-startup --python /content/blender_giro.py -- /content/config.json
    ```
-3. Zip rendered RGBA + shadow-pass PNG layers (`tar -czf layers.tar.gz ...`) and pull them back to the local project's `assets/` folder for lightweight local composition.
+3. Zip rendered RGBA + shadow-pass PNG layers (`tar -czf layers.tar.gz ...`) and pull them back to the local project's `assets/` folder for lightweight local composition or DaVinci Resolve finishing.
 
-## 3. Offload #2 — Local MusicGen BGM / Heavy Whisper / Diffusion
+## 4. Offload #3 — Local MusicGen BGM / Heavy Whisper / Diffusion
 
 Instead of installing `torch` + `transformers` + `MusicGen` (~5–10 GB) locally:
 1. Run `audiocraft` / `transformers` `facebook/musicgen-small` (or `medium`) in Colab GPU to render 16-bit 48 kHz `.wav` stems.

@@ -148,6 +148,10 @@ def route_plan(archetype: str, lang_info: dict[str, Any], words: int, media_meta
     )
     aspect = aspect_override or ("9:16" if is_short else "16:9")
 
+    needs_3d_animation = (
+        archetype in {"hindi_chapter_3d_diorama", "map_3d_reel"}
+        or any(k in low for k in ("3d", "three.js", "webgl", "diorama", "blender", "animation", "professor of how", "cinematic 3d"))
+    )
     needs_blender = any(k in low for k in ("blender", "3d model", "3d statue", "sculpture", "turntable", "3d bust"))
     needs_musicgen = any(k in low for k in ("musicgen", "generate music", "ai bgm", "compose background"))
     needs_resolve = any(k in low for k in ("resolve", "davinci", "cdl", "color grade", "drp"))
@@ -199,10 +203,12 @@ def route_plan(archetype: str, lang_info: dict[str, Any], words: int, media_meta
             "clear_will_change_on_settle": True,
         },
         "colab_offload": {
-            "recommended": needs_blender or needs_musicgen,
+            "recommended": needs_3d_animation or needs_blender or needs_musicgen,
+            "threejs_webgl_3d": needs_3d_animation,
             "blender_3d": needs_blender,
             "musicgen_bgm": needs_musicgen,
             "mcp_server": "colab-mcp",
+            "fallback_packager": "scripts/colab_3d_packager.py",
         },
         "resource_guardrails": {
             "render_workers": safe_workers,
