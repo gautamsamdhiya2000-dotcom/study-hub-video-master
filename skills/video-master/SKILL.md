@@ -1,6 +1,6 @@
 ---
 name: video-master
-description: Master script scanner and lightweight orchestrator for all local video workflows (Edit Labs AI, HyperFrames, Explainer Video, Video Use, Remotion, Deterministic Chromium Hindi Chapters, Three.js 3D GeoJSON Maps, DaVinci Resolve Free MCP) with cubic-bezier(0.82, 0, 0.3, 1) whip easing, Cinematic 11-System WebGL2 FX (PBR, ridged fractal terrain, procedural foliage/city, particle sim, SSR, ocean wave spectrum, ray-marched vapor, volumetric clouds, god rays, anamorphic lens) and Google Colab GPU offload. Activate whenever the user supplies a new video script, PDF, audio VO, raw footage, or asks to edit or create any video/reel so the right engine runs with low local CPU/RAM load.
+description: Master script scanner and lightweight orchestrator for all local video workflows (Edit Labs AI, HyperFrames, Explainer Video, Video Use, Remotion, Deterministic Chromium Hindi Chapters, Three.js 3D GeoJSON Maps, DaVinci Resolve Free MCP) with cubic-bezier(0.82, 0, 0.3, 1) whip easing, Cinematic 11-System WebGL2 FX (PBR, ridged fractal terrain, procedural foliage/city, particle sim, SSR, ocean wave spectrum, ray-marched vapor, volumetric clouds, god rays, anamorphic lens), mandatory text zoom-in/zoom-out motion graphics (text_zoom_motion.js) and Google Colab GPU offload (script-driven audio/video generation, generated clips <= 3s each, output finished in DaVinci Resolve). Activate whenever the user supplies a new video script, PDF, audio VO, raw footage, or asks to edit or create any video/reel so the right engine runs with low local CPU/RAM load.
 ---
 
 # Video Master — Script Scanner & Production Router
@@ -31,7 +31,8 @@ Load **only** the matching reference/skill instead of activating everything:
 - **Cinematic 3D Documentary / Story / Chapter Videos (DEFAULT for any history, GK, documentary, or "3D animation" script):** read `references/diorama-3d.md`, `references/cinematic-fx-11.md` and `references/colab-offload.md`, build scenes with `scripts/diorama_engine.js` + the film-grade 11-system layer `scripts/cinematic_fx.js` (PBR materials, ridged fractal terrain, procedural foliage, particle simulation, procedural city, screen-space reflections, ocean/Gerstner wave spectrum, ray-marched vapor, volumetric clouds, god rays, anamorphic lens), run lightweight local `--preview` stills ONLY (`<= 20` frames) for visual layout QA, and offload full 3D rendering to **Google Colab** (`colab-mcp` or `scripts/colab_3d_packager.py`).
 - Full lookup across installed local engines -> read `references/routing-matrix.md`.
 - Hindi / Devanagari typography or Three.js 3D GeoJSON maps -> read `references/hindi-devanagari.md`.
-- 3D Animation (Three.js / Blender Cycles) or MusicGen BGM -> read `references/colab-offload.md` (routes via `colab-mcp` or `colab_3d_packager.py`).
+- **Text motion graphics (mandatory on every film):** read `references/text-motion-zoom.md` and use `scripts/text_zoom_motion.js` — every on-screen text/font zooms in at its start and zooms out at its end (pure `t`-driven `zoomState()`, no CSS transitions).
+- 3D Animation (Three.js / Blender Cycles) or MusicGen BGM -> read `references/colab-offload.md` (routes via `colab-mcp` or `colab_3d_packager.py`). **Standing workflow:** generate script-driven video + audio in Google Colab first (each generated/AI clip **<= 3 seconds**), then finish the returned output in **DaVinci Resolve** (`resolve-free-mcp`: CDL, markers, fades, H.264 export).
 - Color grading (ASC CDL), markers, or timelines in DaVinci Resolve Free 21.2+ -> activate `resolve-free-mcp`.
 
 ## 3. Standard Motion Curve (`cubic-bezier(0.82, 0, 0.3, 1)`)
@@ -42,6 +43,7 @@ Use `scripts/bezier_whip.js` (for HTML/Canvas/Three.js timelines) or `scripts/be
 - **Hero reveals & wipes:** `duration = 1.0s` (`revealDuration()` handles both hero >= 0.55s and tight micro-staggers >= 0.55s).
 - **Opacity lead:** fade in over `fd <= 0.42s` before the midpoint whip so objects are visible during acceleration.
 - **Crisp text rule:** drop `will-change` and `transform` when `p >= 1` (`rev()` settle).
+- **Text zoom-in / zoom-out rule (mandatory):** every text/font overlay must pop in with a zoom-in on its first frame and shrink+fade with a zoom-out before its last frame. Use `zoomState(t, t0, t1, { inDur, outDur, from, to })` + `setZoom(node, state, origin)` from `scripts/text_zoom_motion.js` inside `window.render(t)`; give every text change/phase (Q1->Q2, comparison 1/3->2/3->3/3, answer reveal) its own window. Full presets & checklist: `references/text-motion-zoom.md`.
 
 ## 4. Audio-First Sync & Low-Load Rendering
 

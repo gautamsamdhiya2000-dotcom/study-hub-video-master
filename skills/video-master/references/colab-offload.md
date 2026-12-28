@@ -2,6 +2,12 @@
 
 Whenever **any 3D animation** (`Three.js Diorama`, `3D Maps`, `Blender --background`), `MusicGen`, or PyTorch workload is needed, ALWAYS offload rendering to **Google Colab GPU (T4 / L4)** instead of straining local CPU/RAM (~16 GB / 4 cores).
 
+## 0. Standing Workflow Rules (User Mandate)
+
+1. **Colab first for script-driven generation:** generate video + audio according to the script in **Google Colab** (TTS/SFX stems, 3D/AI shots). Every generated/AI video clip must be **<= 3 seconds** — split longer beats into multiple clips of 3.0s or less and stitch them; never generate a single clip/frame longer than 3s.
+2. **DaVinci Resolve finishing always:** whatever output comes back from Colab is imported into **DaVinci Resolve** for the final edit — ASC CDL `STUDY HUB · Cinema Gold`, chapter markers, fade-in/out, H.264 MP4 export + `.drp` archive.
+3. **Quota fallback:** if the Colab GPU quota is exhausted / T4 cannot be attached, record the block explicitly, finish the render on the local GPU in resume-safe segments (`*.done` checkpoints, JPEG q95 pipe -> libx264), and still perform the final edit/export in DaVinci Resolve. Never let a blocked Colab runtime stall the deliverable.
+
 ## 1. Connect Colab Session (`colab-mcp`)
 
 1. Have Google Colab open & signed in on Chrome/Edge with the Colab MCP extension active, then invoke MCP tool:

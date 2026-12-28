@@ -7,6 +7,8 @@ Instead of duplicating gigabytes of media engines or installing heavy local GPU 
 1. **Scan Any Script Once** (`scan_script.py`): pass a Hindi/English script, `.pdf`, `.mp3`/`.wav`, or raw topic and immediately get the matched engine stack, aspect ratio (`16:9` or `9:16`), Devanagari/Chromium shaping check, GPU offload recommendation, and safe worker count.
 2. **Route to the Right Installed Engine** without double-loading unused skills (`edit-labs-ai`, `hyperframes`, `explainer-video`, `video-use`, `remotion-*`, Three.js 3D GeoJSON maps, Deterministic HTML/JS chapter templates, DaVinci Resolve Free MCP).
 3. **Built-in Cinematic 3D Diorama Toolkit (`diorama-3d.md` + `diorama_engine.js`) + 11-System Film FX Suite (`cinematic-fx-11.md` + `cinematic_fx.js`) + Signature Whip Curve (`cubic-bezier(0.82, 0, 0.3, 1)` @ `1.0s`)**: shipped in [diorama_engine.js](skills/video-master/scripts/diorama_engine.js), [cinematic_fx.js](skills/video-master/scripts/cinematic_fx.js), [bezier_whip.js](skills/video-master/scripts/bezier_whip.js), and [bezier_whip.py](skills/video-master/scripts/bezier_whip.py) for spotlight-lit Three.js 3D architectural dioramas, glowing holographic 3D characters, bright topographic maps, and archival paper sweeps — upgraded to film grade with **PBR materials, ridged fractal terrain, procedural foliage, GPU particle simulation, procedural city, screen-space reflections, ocean/Gerstner wave spectrum, ray-marched vapor, volumetric clouds, god rays and anamorphic lens** (zero external CDN deps).
+   - **Mandatory Text Zoom Motion Graphics (`text-motion-zoom.md` + `text_zoom_motion.js`)**: every on-screen text/font zooms in at its start and zooms out at its end (hero, lower-thirds, archival cards, stamps, split comparison, 3D pins, quiz cards/explanations, outro) via pure `t`-driven `zoomState()`.
+   - **Standing workflow:** generate script-driven video + audio in **Google Colab** first (every generated/AI clip **<= 3 seconds**, script-locked), then finish the returned output in **DaVinci Resolve** (CDL `STUDY HUB · Cinema Gold`, chapter markers, fades, H.264 export, `.drp`). If Colab GPU quota is blocked, log it and use resume-safe local GPU segments, still finishing in Resolve.
    - New GPU/GLSL FX skill or upgrade? Add the reusable shader/module to `skills/video-master/scripts/`, document its API + QA checklist in `skills/video-master/references/`, and push to GitHub so every future 3D video inherits it.
 4. **Stay Light on 4-Core / 16 GB Machines**:
    - Keeps local checks lightweight (`<= 20` quick `--preview` stills or `<= 4` workers for non-3D edits) and cleans `work/segs/run_*` after verified muxing.
@@ -27,11 +29,13 @@ study-hub-video-master/
     │   │   ├── diorama-3d.md
     │   │   ├── cinematic-fx-11.md
     │   │   ├── hindi-devanagari.md
+    │   │   ├── text-motion-zoom.md
     │   │   └── colab-offload.md
     │   └── scripts/
     │       ├── scan_script.py
     │       ├── diorama_engine.js
     │       ├── cinematic_fx.js
+    │       ├── text_zoom_motion.js
     │       ├── colab_3d_packager.py
     │       ├── bezier_whip.py
     │       └── bezier_whip.js

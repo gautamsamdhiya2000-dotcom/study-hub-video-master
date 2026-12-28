@@ -20,10 +20,13 @@ Derived by visually inspecting reference 3D explainers (`Professor Of How` style
    - Drainage = literal 3D street cross-section with stone slabs lifting to reveal flowing blue water particles.
    - Pacing: camera framing or focal 3D scene event changes every **4–6 seconds**.
 
-## 2. Google Colab Rendering Rule (Mandatory for Full 3D Production)
+## 2. Google Colab Rendering + DaVinci Finishing Rule (Mandatory for Full 3D Production)
 
 - **Design + quick visual preview locally (`<= 20` stills via `--preview`)**, then **ALWAYS execute the full multi-thousand-frame 3D animation render on Google Colab** (`colab-mcp` GPU runtime, or packaged into a 1-click GPU `.ipynb` + `.tar.gz` via `scripts/colab_3d_packager.py`).
-- Bring back only the finished `.mp4` (or RGBA Blender layers) for lightweight **DaVinci Resolve (`resolve-free-mcp`)** CDL grading and export.
+- Generated/AI video clips made in Colab must each be **<= 3 seconds** (split longer beats into multiple <= 3s clips and stitch); audio + visuals must follow the supplied script / `cues.json` timings.
+- Bring back only the finished `.mp4` (or RGBA Blender layers) for **DaVinci Resolve (`resolve-free-mcp`)** final editing: ASC CDL `STUDY HUB · Cinema Gold`, chapter markers, fade-in/out, H.264 MP4 export and `.drp` archive.
+- If Colab GPU quota is exhausted today, record the block and fall back to resume-safe local GPU segment rendering, then finish in DaVinci Resolve.
+- **Text motion graphics:** every on-screen text/font zooms in at its start and zooms out at its end — use `scripts/text_zoom_motion.js` and `references/text-motion-zoom.md` (no CSS transitions; pure `t`-driven `zoomState`).
 
 ## 3. Film-Grade 11-System FX Layer (Mandatory Upgrade)
 
