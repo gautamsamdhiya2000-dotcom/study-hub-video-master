@@ -24,3 +24,21 @@ Derived by visually inspecting reference 3D explainers (`Professor Of How` style
 
 - **Design + quick visual preview locally (`<= 20` stills via `--preview`)**, then **ALWAYS execute the full multi-thousand-frame 3D animation render on Google Colab** (`colab-mcp` GPU runtime, or packaged into a 1-click GPU `.ipynb` + `.tar.gz` via `scripts/colab_3d_packager.py`).
 - Bring back only the finished `.mp4` (or RGBA Blender layers) for lightweight **DaVinci Resolve (`resolve-free-mcp`)** CDL grading and export.
+
+## 3. Film-Grade 11-System FX Layer (Mandatory Upgrade)
+
+Flat low-poly dioramas are the floor, not the ceiling. Layer `scripts/cinematic_fx.js` over every `diorama_engine.js` scene — full API, options, integration recipe and QA checklist in [`cinematic-fx-11.md`](cinematic-fx-11.md):
+
+1. **PBR materials** — `createPMREMEnvironment` + `makePBRSet` (procedural albedo/normal/roughness maps).
+2. **Ridged fractal terrain** — `buildRidgedFractalTerrain` (6-octave ridged multifractal fBM).
+3. **Procedural foliage** — `buildProceduralFoliage` (wind-animated `InstancedMesh` grass/barley + groves).
+4. **Particle simulation** — `createParticleSimulation` (GPU dust / embers / sparks / pollen).
+5. **Procedural city** — `buildProceduralCity` (fortified ramparts, Torana, huts, Sabha + fire glow).
+6. **Screen-space reflections** — `pipeline.renderReflection(scene, camera, waterY, [waterMeshes])`.
+7. **Ocean wave spectrum** — `createOceanWaveMesh` (8-harmonic Gerstner GLSL + Jacobian foam).
+8. **Ray-marched vapor** — `createRayMarchedVapor` (14-step volumetric smoke / mist / steam).
+9. **Volumetric clouds** — `createVolumetricCloudDome` (16-step ray-marched cumulus sky dome).
+10. **God rays** — `pipeline.renderPost(..., { sunWorld })` (24-tap radial crepuscular shafts).
+11. **Anamorphic lens** — same post pass (horizontal streak flare, chromatic aberration, vignette, grain).
+
+Keep HUD/Devanagari text in DOM above the canvas; `bokeh: 0.85` on quiz scenes softens the 3D backdrop. Every FX object must expose `update(t)` for seekable deterministic frames.
