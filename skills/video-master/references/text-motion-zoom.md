@@ -44,6 +44,15 @@ setZoom(el.card, zoomState(t, t0, t1, { inDur: 0.45, outDur: 0.5, from: 0.78, to
 5. Verify with preview stills at: `t0 + 0.05s` (small/faint), `t0 + inDur + 0.2s` (full scale 1, opacity 1), `t1 - 0.25s` (shrinking/fading), `t1 - 0.03s` (almost gone), and `t1 + 0.05s` (next content freshly popped in).
 6. Confirm no text is clipped by `overflow: hidden` while scaled, and Devanagari matras stay intact at small scales.
 
-## 4. Finishing Contract
+## 4. Minimum Font Sizes (1920×1080, Standing Rule)
 
-The rendered output (with these zoom motion graphics baked in) is always finished in **DaVinci Resolve**: ASC CDL `STUDY HUB · Cinema Gold` (Slope `1.040 1.023 0.988`, Offset `0.000 0.002 0.009`, Power `1.075 1.075 1.066`, Saturation `1.07`), chapter markers, short fade-in/out, and H.264 MP4 export. Keep the zoom-out of end-card text finished before Resolve's fade-out begins so the two don't fight.
+Keep all on-screen typography noticeably large, bold, and effortlessly readable on mobile:
+
+- **Hero Titles:** `>= 96px` (`96–116px`)
+- **Card / Section Headings & Fusion Cards:** `>= 42px` (`42–56px`)
+- **Body / Lower-Thirds / Subtitles / Quiz Options:** `>= 30px` (`30–36px`)
+- **3D Pin Titles / Badges / Chips:** `>= 24px` (`24–28px`)
+
+## 5. Finishing Contract (Colab → DaVinci Resolve + Fusion)
+
+Render and customize the source video/frames/audio in **Google Colab** first (with **every new picture/shot `<= 3.0s`** and these zoom motion graphics baked in), then download and finish in **DaVinci Resolve**: **Fusion cards / motion graphics** (with zoom-in/zoom-out text keyframes), ASC CDL `STUDY HUB · Cinema Gold` (Slope `1.040 1.023 0.988`, Offset `0.000 0.002 0.009`, Power `1.075 1.075 1.066`, Saturation `1.07`), chapter markers, short fade-in/out, H.264 MP4 export, and `.drp` archive. Keep the zoom-out of end-card text finished before Resolve's fade-out begins so the two don't fight.

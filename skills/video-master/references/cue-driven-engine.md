@@ -53,7 +53,7 @@ work/<film_dir>/
    400, 505`) catch: missing quiz cards, wrong framing, dark moods, un-centered overlays —
    all caught in V4 this way. Verify computed styles for centering, not eyeballed pixels.
 
-7. **Strict `<= 4.0s` per shot/clip cap (`<= 120` frames @ `30fps`).** Never hold or reuse any single static frame, still image, generated clip, shot, or fixed camera angle for longer than `4.0s`. Split any longer narration beat across multiple `<= 4.0s` cue windows or automated camera-angle cuts (`floor(t / 4.0)` or cue-locked shot list) so visual cadence changes at least every `4.0s`.
+7. **Strict `<= 3.0s` per new picture/frame/shot cap (`<= 90` frames @ `30fps`).** Never hold or reuse any single picture, static frame, still image, generated clip, shot, or fixed camera angle for longer than `3.0s`. Every `<= 3.0s`, transition to a **fresh NEW picture/visual/shot** (split longer narration beats across multiple `<= 3.0s` cue windows / shot cuts). Render/customize in Google Colab first, then download and finish in DaVinci Resolve with Fusion cards, motion graphics, and color grading.
 
 ## Segment renderer (render_*_local.py)
 
